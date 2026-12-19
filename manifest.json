@@ -20,7 +20,7 @@
     "service_worker": "src/background.js",
     "type": "module"
   },
-  "host_permissions": ["https://www.chess.com/*", "https://lichess.org/*"],
+  "host_permissions": ["https://www.chess.com/*"],
   "content_scripts": [
     {
       "matches": ["https://www.chess.com/*"],

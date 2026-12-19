@@ -6,12 +6,20 @@
  * request a server-side computer analysis from there.
  */
 export async function importToLichess(pgn, orientation = 'white') {
-  const res = await fetch('https://lichess.org/api/import', {
-    method: 'POST',
-    credentials: 'omit',
-    headers: { Accept: 'application/json' },
-    body: new URLSearchParams({ pgn }),
-  });
+  // No host permission for lichess.org: this is a plain cross-origin request,
+  // which works because Lichess's API answers with Access-Control-Allow-Origin: *.
+  // Keep it a CORS "simple" request (form body, no custom headers) so there's no preflight.
+  let res;
+  try {
+    res = await fetch('https://lichess.org/api/import', {
+      method: 'POST',
+      credentials: 'omit',
+      headers: { Accept: 'application/json' },
+      body: new URLSearchParams({ pgn }),
+    });
+  } catch {
+    throw new Error('Lichess import failed (network error)');
+  }
   if (!res.ok) {
     let detail = '';
     try {
