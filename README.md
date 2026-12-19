@@ -13,6 +13,8 @@ On game pages that have no Game Review button, an **Open in Lichess** button app
 bottom-right corner instead. While the extension is on, chess.com's own Game Review button is
 hidden.
 
+![The Lichess Review button in place of chess.com's Game Review button](screenshots/open-in-lichess-1280x800.png)
+
 ## Install
 
 1. Open `chrome://extensions`.
@@ -47,6 +49,8 @@ still being played. Variants (Chess960, Crazyhouse, and so on) aren't supported.
 - `src/lichess.js`: Lichess import and the analysis-board fallback URL.
 - `src/content.js`, `src/content.css`: the Lichess Review button, the fallback floating button, and toasts.
 - `vendor/chess.js`: chess.js 1.4.0 (BSD-2-Clause, see `vendor/chess.js.LICENSE`).
+- `screenshots/open-in-lichess-1280x800.png`: the Chrome Web Store screenshot.
+- `screenshots/stage-screenshot.js`: console script that prepares a game page for that screenshot.
 
 ## Tests
 
@@ -61,3 +65,35 @@ To see the PGN for a real game without sending it to Lichess:
 ```bash
 node test/print-pgn.mjs https://www.chess.com/game/190092509566
 ```
+
+## Regenerating the screenshot
+
+`screenshots/open-in-lichess-1280x800.png` is the screenshot for the Chrome Web Store listing,
+which requires exactly 1280×800. To make a new one:
+
+1. Load the current version of the extension (after any change, click its reload icon in
+   `chrome://extensions`). Open one of your finished games on chess.com and reload the page.
+   The side panel should show **Lichess Review**.
+2. Open DevTools (**Cmd+Option+I** on a Mac, **Ctrl+Shift+I** elsewhere) and turn on the
+   device toolbar (**Cmd+Shift+M** or **Ctrl+Shift+M**). Set it to **Responsive** at
+   **1280** × **800**. From the toolbar's **⋮** menu, add **device pixel ratio** and
+   **device type**, then set the ratio to **1** and the type to **Desktop**. This keeps
+   chess.com's desktop layout and makes the capture exactly 1280×800.
+3. Paste the contents of [`screenshots/stage-screenshot.js`](screenshots/stage-screenshot.js)
+   into the DevTools **Console** and press Enter. The first time, Chrome asks you to type
+   `allow pasting` before it accepts pasted code. The script:
+   - replaces both players' names with WhitePlayer and BlackPlayer everywhere on the page,
+     including your own name in the sidebar
+   - swaps the avatars for chess.com's default one and hides country flags and profile badges
+   - closes the game-over popup and shows the final position, with the last moves in view
+   - adds an orange ring and a "NEW" label to the Lichess Review button
+
+   It then prints a short report. Check that it found the Lichess Review button, that no real
+   names are left, and that the viewport is 1280×800. It only changes the page in your tab:
+   reload to undo it.
+4. Open the Command Menu (**Cmd+Shift+P** or **Ctrl+Shift+P**), run **Capture screenshot**,
+   and save the PNG as `screenshots/open-in-lichess-1280x800.png`.
+
+Ratings, moves and clock times stay as they are, so pick a game you're happy to show. The
+script depends on chess.com's class names; if a step stops working, update its selector in
+the script.
