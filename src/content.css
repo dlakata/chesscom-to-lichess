@@ -1,0 +1,65 @@
+.c2l-button {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 2147483000;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 16px 9px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 999px;
+  background: #262421;
+  color: #fff;
+  font: 600 14px/1.2 -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+  cursor: pointer;
+  transition: background 0.15s, transform 0.15s;
+}
+
+.c2l-button[hidden] {
+  display: none;
+}
+
+.c2l-button:hover:not(:disabled) {
+  background: #3a3733;
+  transform: translateY(-1px);
+}
+
+.c2l-button:disabled {
+  cursor: progress;
+  opacity: 0.8;
+}
+
+.c2l-icon {
+  font-size: 18px;
+  line-height: 1;
+}
+
+.c2l-toast {
+  position: fixed;
+  right: 20px;
+  bottom: 70px;
+  z-index: 2147483001;
+  max-width: 340px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  background: #262421;
+  color: #fff;
+  font: 13px/1.4 -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+  border-left: 4px solid #629924;
+  transition: opacity 0.4s;
+}
+
+.c2l-toast-warning {
+  border-left-color: #d59020;
+}
+
+.c2l-toast-error {
+  border-left-color: #cc3333;
+}
+
+.c2l-toast-out {
+  opacity: 0;
+}
