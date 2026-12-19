@@ -2,11 +2,16 @@
 
 A Chrome extension that opens the chess.com game you're looking at in Lichess for analysis.
 
-On any chess.com game page (for example `https://www.chess.com/game/190092509566`), click
-**Open in Lichess** in the bottom-right corner, click the toolbar icon, or press
-**Alt+Shift+L**. A new tab opens on Lichess with the game imported, oriented to your side,
-with clock times. From there you can step through it with the local engine or click
-**Request a computer analysis** for Lichess's full-game analysis.
+On a finished chess.com game (for example `https://www.chess.com/game/190092509566`), the
+big green **Game Review** button becomes **Lichess Review**, both in the side panel and in
+the game-over popup. Click it, click the toolbar icon, or press **Alt+Shift+L**. A new tab
+opens on Lichess with the game imported, oriented to your side, with clock times. From there
+you can step through it with the local engine or click **Request a computer analysis** for
+Lichess's full-game analysis.
+
+On game pages that have no Game Review button, an **Open in Lichess** button appears in the
+bottom-right corner instead. While the extension is on, chess.com's own Game Review button is
+hidden.
 
 ## Install
 
@@ -40,7 +45,7 @@ still being played. Variants (Chess960, Crazyhouse, and so on) aren't supported.
 - `src/background.js`: service worker. Handles the toolbar click and the in-page button.
 - `src/chesscom.js`: URL parsing, fetching, TCN decoding, PGN building.
 - `src/lichess.js`: Lichess import and the analysis-board fallback URL.
-- `src/content.js`, `src/content.css`: the in-page button and toasts.
+- `src/content.js`, `src/content.css`: the Lichess Review button, the fallback floating button, and toasts.
 - `vendor/chess.js`: chess.js 1.4.0 (BSD-2-Clause, see `vendor/chess.js.LICENSE`).
 
 ## Tests

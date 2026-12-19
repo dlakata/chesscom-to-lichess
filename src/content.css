@@ -1,3 +1,13 @@
+/* chess.com's own Game Review button, replaced by our "Lichess Review" copy. */
+[data-c2l-replaced] {
+  display: none !important;
+}
+
+[data-c2l-review][aria-busy='true'] {
+  cursor: progress;
+  opacity: 0.8;
+}
+
 .c2l-button {
   position: fixed;
   right: 20px;
