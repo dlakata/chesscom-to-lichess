@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Chess.com → Lichess",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Open the chess.com game you're looking at in Lichess for analysis, in one click.",
   "icons": {
     "16": "icons/icon16.png",

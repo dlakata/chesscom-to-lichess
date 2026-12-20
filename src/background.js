@@ -48,9 +48,29 @@ chrome.action.onClicked.addListener((tab) => {
   run(tab, tab.url, { fromToolbar: true });
 });
 
-// The in-page button.
+// Whether the game at this URL is over. The content script only shows its
+// floating button for finished games, so it's never offered mid-game.
+async function gameStatus(pageUrl) {
+  const ref = parseGameUrl(pageUrl);
+  if (!ref) return { ok: false, error: 'Not a chess.com game page.' };
+  try {
+    const { game } = await fetchGame(ref);
+    return { ok: true, finished: Boolean(game.isFinished) };
+  } catch (err) {
+    return { ok: false, error: err.message };
+  }
+}
+
+// Messages from the content script.
 chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
-  if (msg?.type !== 'c2l-export' || !sender.tab) return false;
-  run(sender.tab, msg.url, { fromToolbar: false }).then(sendResponse);
-  return true; // async response
+  if (!sender.tab) return false;
+  if (msg?.type === 'c2l-export') {
+    run(sender.tab, msg.url, { fromToolbar: false }).then(sendResponse);
+    return true; // async response
+  }
+  if (msg?.type === 'c2l-status') {
+    gameStatus(msg.url).then(sendResponse);
+    return true;
+  }
+  return false;
 });

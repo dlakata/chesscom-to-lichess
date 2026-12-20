@@ -1,6 +1,7 @@
 // Runs on chess.com. Replaces chess.com's big green "Game Review" buttons with
 // look-alike "Lichess Review" buttons, and shows a floating "Open in Lichess"
-// button on game pages that don't have a Game Review button.
+// button on pages of finished games that don't have a Game Review button.
+// Nothing is shown while a game is still being played.
 //
 // chess.com is a single-page app that re-renders often, so everything here is
 // re-checked whenever the page changes.
@@ -24,12 +25,18 @@
   let floating = null;
   let busy = false;
 
+  // chrome.runtime.sendMessage throws, rather than rejecting, once the
+  // extension has been reloaded under this page.
+  async function sendToExtension(msg) {
+    return chrome.runtime.sendMessage(msg);
+  }
+
   async function exportGame(gameUrl, setBusy) {
     if (busy) return;
     busy = true;
     setBusy(true);
     try {
-      const res = await chrome.runtime.sendMessage({ type: 'c2l-export', url: gameUrl });
+      const res = await sendToExtension({ type: 'c2l-export', url: gameUrl });
       if (!res) throw new Error('No response from the extension. Try reloading the page.');
       if (!res.ok) throw new Error(res.error);
       if (res.warning) toast(res.warning, 'warning');
@@ -128,10 +135,37 @@
     return btn;
   }
 
+  // The floating button only appears once the game is over, so it's never on
+  // screen while a game is being played. The background worker checks with
+  // chess.com; we cache the answer per game and re-check unfinished games now
+  // and then. If the check fails, the button stays hidden: an export would fail
+  // the same way.
+  const RECHECK_MS = 30000;
+  const gameStatus = new Map(); // game id -> { finished, checkedAt }
+  let statusPending = false;
+
+  function gameFinished() {
+    const id = (location.pathname.match(/\d{4,}/) || [location.pathname])[0];
+    const known = gameStatus.get(id);
+    if (known?.finished) return true;
+    if (!statusPending && (!known || Date.now() - known.checkedAt > RECHECK_MS)) {
+      statusPending = true;
+      const record = (finished) => gameStatus.set(id, { finished, checkedAt: Date.now() });
+      sendToExtension({ type: 'c2l-status', url: location.href })
+        .then((res) => record(Boolean(res?.ok && res.finished)))
+        .catch(() => record(false))
+        .finally(() => {
+          statusPending = false;
+          sync();
+        });
+    }
+    return false;
+  }
+
   function syncFloating() {
     const onGame = GAME_PATH.test(location.pathname);
     const reviewShown = [...clones.values()].some((c) => c.isConnected && c.offsetParent !== null);
-    const show = onGame && !reviewShown;
+    const show = onGame && !reviewShown && gameFinished();
     if (show && !floating) floating = createFloating();
     if (floating) floating.hidden = !show;
   }

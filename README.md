@@ -9,9 +9,9 @@ opens on Lichess with the game imported, oriented to your side, with clock times
 you can step through it with the local engine or click **Request a computer analysis** for
 Lichess's full-game analysis.
 
-On game pages that have no Game Review button, an **Open in Lichess** button appears in the
-bottom-right corner instead. While the extension is on, chess.com's own Game Review button is
-hidden.
+On pages of finished games that have no Game Review button, an **Open in Lichess** button
+appears in the bottom-right corner instead. While the extension is on, chess.com's own Game
+Review button is hidden. Nothing appears while a game is still being played.
 
 ![The Lichess Review button in place of chess.com's Game Review button](screenshots/open-in-lichess-1280x800.png)
 
@@ -38,8 +38,12 @@ After editing the code, click the reload icon on the extension's card in `chrome
    If the import fails (Lichess allows about 100 anonymous imports an hour), it opens the
    moves on `lichess.org/analysis` instead, which imports nothing.
 
-Unfinished games are refused, so the extension can't be used to analyze a game while it's
-still being played. Variants (Chess960, Crazyhouse, and so on) aren't supported.
+The extension can't be used to analyze a game while it's still being played. Lichess Review
+only appears where chess.com shows Game Review, which is after the game ends. Before showing
+the floating button, the extension asks chess.com whether the game is over, and asks again
+every 30 seconds while it isn't. Exports of unfinished games are refused, including from the
+toolbar icon and the keyboard shortcut. Variants (Chess960, Crazyhouse, and so on) aren't
+supported.
 
 ## Files
 
