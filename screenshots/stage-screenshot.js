@@ -52,7 +52,7 @@
       font-size: 10px; letter-spacing: 0.08em;
     }
     #c2l-callout::after {
-      content: ''; position: absolute; left: 50%; margin-left: -10px; bottom: -9px;
+      content: ''; position: absolute; left: var(--arrow-x, 50%); margin-left: -10px; bottom: -9px;
       border-left: 10px solid transparent; border-right: 10px solid transparent;
       border-top: 10px solid #ffb02e;
     }`;
@@ -85,7 +85,8 @@
     for (const [re, alias] of replacements) document.title = document.title.replace(re, alias);
     document.title = document.title.replace(/ - \d{6,} - /, ' - ');
 
-    // Ring the side-panel "Lichess Review" button and pin the label above it.
+    // Ring the side-panel "Lichess Review" button and pin the label above it,
+    // kept inside the window with its arrow over the button.
     const button = [...document.querySelectorAll('[data-c2l-review]')].find(
       (b) => !b.closest('[class*="modal"]') && b.offsetParent !== null,
     );
@@ -94,7 +95,10 @@
       button.classList.add('c2l-highlight');
       const b = button.getBoundingClientRect();
       const c = callout.getBoundingClientRect();
-      callout.style.left = `${Math.round(b.left + b.width / 2 - c.width / 2)}px`;
+      const center = b.left + b.width / 2;
+      const left = Math.max(12, Math.min(center - c.width / 2, innerWidth - c.width - 12));
+      callout.style.left = `${Math.round(left)}px`;
+      callout.style.setProperty('--arrow-x', `${Math.round(center - left)}px`);
       callout.style.top = `${Math.round(b.top - c.height - 16)}px`;
     }
   };

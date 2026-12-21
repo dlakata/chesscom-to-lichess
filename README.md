@@ -3,17 +3,18 @@
 A Chrome extension that opens the chess.com game you're looking at in Lichess for analysis.
 
 On a finished chess.com game (for example `https://www.chess.com/game/190092509566`), the
-big green **Game Review** button becomes **Lichess Review**, both in the side panel and in
-the game-over popup. Click it, click the toolbar icon, or press **Alt+Shift+L**. A new tab
-opens on Lichess with the game imported, oriented to your side, with clock times. From there
-you can step through it with the local engine or click **Request a computer analysis** for
-Lichess's full-game analysis.
+big green **Game Review** button is split in two, both in the side panel and in the
+game-over popup. The left half is chess.com's own **Game Review**, so you can still use
+chess.com's review. The right half is **Lichess Review**. Click it, click the toolbar icon,
+or press **Alt+Shift+L**. A new tab opens on Lichess with the game imported, oriented to your
+side, with clock times. From there you can step through it with the local engine or click
+**Request a computer analysis** for Lichess's full-game analysis.
 
 On pages of finished games that have no Game Review button, an **Open in Lichess** button
-appears in the bottom-right corner instead. While the extension is on, chess.com's own Game
-Review button is hidden. Nothing appears while a game is still being played.
+appears in the bottom-right corner instead. Nothing appears while a game is still being
+played.
 
-![The Lichess Review button in place of chess.com's Game Review button](screenshots/open-in-lichess-1280x800.png)
+![chess.com's Game Review button split into Game Review and Lichess Review](screenshots/open-in-lichess-1280x800.png)
 
 ## Install
 
@@ -51,7 +52,8 @@ supported.
 - `src/background.js`: service worker. Handles the toolbar click and the in-page button.
 - `src/chesscom.js`: URL parsing, fetching, TCN decoding, PGN building.
 - `src/lichess.js`: Lichess import and the analysis-board fallback URL.
-- `src/content.js`, `src/content.css`: the Lichess Review button, the fallback floating button, and toasts.
+- `src/content.js`, `src/content.css`: the split Game Review / Lichess Review button, the fallback
+  floating button, and toasts.
 - `vendor/chess.js`: chess.js 1.4.0 (BSD-2-Clause, see `vendor/chess.js.LICENSE`).
 - `screenshots/open-in-lichess-1280x800.png`: the Chrome Web Store screenshot.
 - `screenshots/stage-screenshot.js`: console script that prepares a game page for that screenshot.
@@ -77,7 +79,7 @@ which requires exactly 1280×800. To make a new one:
 
 1. Load the current version of the extension (after any change, click its reload icon in
    `chrome://extensions`). Open one of your finished games on chess.com and reload the page.
-   The side panel should show **Lichess Review**.
+   The side panel should show **Game Review** and **Lichess Review** side by side.
 2. Open DevTools (**Cmd+Option+I** on a Mac, **Ctrl+Shift+I** elsewhere) and turn on the
    device toolbar (**Cmd+Shift+M** or **Ctrl+Shift+M**). Set it to **Responsive** at
    **1280** × **800**. From the toolbar's **⋮** menu, add **device pixel ratio** and
@@ -90,7 +92,7 @@ which requires exactly 1280×800. To make a new one:
      including your own name in the sidebar
    - swaps the avatars for chess.com's default one and hides country flags and profile badges
    - closes the game-over popup and shows the final position, with the last moves in view
-   - adds an orange ring and a "NEW" label to the Lichess Review button
+   - adds an orange ring and a "NEW" label to the Lichess Review half of the button
 
    It then prints a short report. Check that it found the Lichess Review button, that no real
    names are left, and that the viewport is 1280×800. It only changes the page in your tab:

@@ -1,6 +1,56 @@
-/* chess.com's own Game Review button, replaced by our "Lichess Review" copy. */
+/* chess.com's own Game Review button. Our split copy of it takes its place. */
 [data-c2l-replaced] {
   display: none !important;
+}
+
+/* chess.com's Game Review (left) and Lichess Review (right), side by side. */
+.c2l-split {
+  container-type: inline-size;
+  display: flex;
+  gap: 8px;
+  width: 100%;
+}
+
+.c2l-split > a {
+  flex: 1 1 0;
+  min-width: 0;
+  width: auto !important;
+  padding-left: 12px !important;
+  padding-right: 12px !important;
+  /* chess.com's 22px is too big for half a button. Scale with the row:
+     about 17px in a wide side panel, 16px in the game-over popup. */
+  font-size: clamp(15px, 4cqi, 18px) !important;
+}
+
+/* The game-over popup indents its button 16px on each side. Keep that on the
+   outside of the row only. */
+.c2l-split > a:first-child {
+  margin-right: 0 !important;
+}
+
+.c2l-split > a:last-child {
+  margin-left: 0 !important;
+}
+
+/* A label too long for one line (a narrow window, or a longer translation of
+   "Game Review") wraps onto a second line rather than being cut off. */
+.c2l-split .c2l-split-label {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  min-width: 0;
+  overflow: hidden;
+  white-space: normal;
+  text-align: left;
+  line-height: 1.1;
+}
+
+/* Below this width "Lichess Review" needs two lines. Wrap "Game Review" too,
+   so the two halves match. */
+@container (max-width: 379px) {
+  .c2l-split .c2l-split-label {
+    max-width: 5.5em;
+  }
 }
 
 [data-c2l-review][aria-busy='true'] {
